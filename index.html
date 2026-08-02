@@ -450,6 +450,7 @@
 <body>
 
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <audio id="bgMusic"><source src="savvy.mp3" type="audio/mpeg"></audio>
 <div class="music-player">
 <button onclick="playMusic()">▶</button>
@@ -767,7 +768,7 @@ async function sendResult(s,p=''){
   };
   if(recipientEmail && window.emailjs){
     try{
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload);
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload, { publicKey: EMAILJS_PUBLIC_KEY });
     }catch(e){ console.warn('emailjs send failed', e); }
   }
   if(window.logResponse){
@@ -777,7 +778,6 @@ async function sendResult(s,p=''){
 const oldNo=onNo;onNo=function(){noCount++;oldNo();if(noCount>=4){window.__answered=1;sendResult('NO')}}
 const oldPick=pickPlan;pickPlan=function(t){window.__answered=1;sendResult('YES',t);oldPick(t)}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="module" src="firebase.js"></script>
 </body>
 </html>
